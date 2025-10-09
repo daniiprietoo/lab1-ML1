@@ -26,6 +26,7 @@ function calculateMinMaxNormalizationParameters(dataset::AbstractArray{<:Real,2}
     return minimum(dataset, dims=1), maximum(dataset, dims=1)
 end;
 
+
 function oneHotEncoding(feature::AbstractArray{<:Any,1},      
         classes::AbstractArray{<:Any,1})
     @assert(all([in(value, classes) for value in feature]));
@@ -43,6 +44,11 @@ function oneHotEncoding(feature::AbstractArray{<:Any,1},
     end;
     return oneHot;
 end;
+
+oneHotEncoding(feature::AbstractArray{<:Any,1}) = begin
+    classes = unique(feature)
+    return oneHotEncoding(feature, classes)
+end
 
 function normalizeMinMax!(dataset::AbstractArray{<:Real,2},      
         normalizationParameters::NTuple{2, AbstractArray{<:Real,2}})
